@@ -76,11 +76,9 @@ jobs:
 
       - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4
 
-      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
-        with:
-          buildkitd-config-inline: |
-            [registry."harbor-core.harbor.svc.cluster.local"]
-              ca=["/etc/ssl/certs/ca-certificates.crt"]
+      # Shared buildkitd.toml: harbor-core CA, and Docker Hub FROM pulls through
+      # Harbor's dockerhub-proxy with fallback to Docker Hub (homelab#2764).
+      - uses: dvystrcil/release-action/setup-buildx@v1
 
       - name: Extract metadata
         id: meta
